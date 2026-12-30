@@ -1929,7 +1929,7 @@ pub fn create_template_pdf(kind: TemplateKind, output: &Path) -> Result<()> {
 }
 
 /// Generate a built-in template in the UI language (Stage 2 of #56).
-/// Arabic, Persian, Sorani and Kurmanji are fully translated and drawn
+/// Arabic, Persian, Sorani, Kurmanji and Russian are fully translated and drawn
 /// through the embedded-OS-font Unicode path from Stage 1; every other
 /// locale falls back to the complete English template, byte-identical to
 /// [`create_template_pdf`], never a half-translated mix. Right-to-left
@@ -2000,14 +2000,14 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
 
             cv.fill_rect(0.0, page_h - 5.0, page_w, 5.0, accent);
             cv.rounded_rect(mx, 742.0, 34.0, 34.0, 7.0, Some(accent), None);
-            cv.text_center(FONT_HEL_B, 14.0, mx + 17.0, 754.0, (1.0, 1.0, 1.0), "NS");
+            cv.text_center(FONT_HEL_B, 14.0, mx + 17.0, 754.0, (1.0, 1.0, 1.0), s.t("NS"));
             cv.text_left(
                 FONT_HEL_B,
                 15.0,
                 mx + 44.0,
                 761.0,
                 ink,
-                "Northstar Studio LLC",
+                s.t("Northstar Studio LLC"),
             );
             cv.text_left(
                 FONT_HEL,
@@ -2044,7 +2044,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 s.t("DUE IN 30 DAYS"),
             );
 
-            cv.text_right(FONT_COU_B, 9.0, page_w - mx, 704.0, ink, "INV-2026-001");
+            cv.text_right(FONT_COU_B, 9.0, page_w - mx, 704.0, ink, s.t("INV-2026-001"));
             cv.text_right(FONT_HEL, 8.5, page_w - mx - 88.0, 704.0, muted, s.t("Invoice #"));
             cv.text_right(FONT_HEL, 8.8, page_w - mx, 690.0, ink, s.t("December 24, 2026"));
             cv.text_right(FONT_HEL, 8.5, page_w - mx - 88.0, 690.0, muted, s.t("Issued"));
@@ -2061,7 +2061,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 mx + 16.0,
                 626.0,
                 ink,
-                "Northstar Studio LLC",
+                s.t("Northstar Studio LLC"),
             );
             cv.text_left(
                 FONT_HEL,
@@ -2069,7 +2069,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 mx + 16.0,
                 613.0,
                 slate,
-                "240 Market Street, Suite 400",
+                s.t("240 Market Street, Suite 400"),
             );
             cv.text_left(
                 FONT_HEL,
@@ -2082,7 +2082,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
 
             let rx = mx + cw * 0.5 + 16.0;
             cv.eyebrow(FONT_HEL_B, 7.2, rx, 642.0, accent, s.t("BILL TO"));
-            cv.text_left(FONT_HEL_B, 10.0, rx, 626.0, ink, "Meridian Product Group");
+            cv.text_left(FONT_HEL_B, 10.0, rx, 626.0, ink, s.t("Meridian Product Group"));
             cv.text_left(FONT_HEL, 8.8, rx, 613.0, slate, s.t("Attn: Accounts Payable"));
             cv.text_left(
                 FONT_HEL,
@@ -2130,29 +2130,29 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                     s.t("Core Architecture & Systems Audit"),
                     s.t("Review, profiling, and roadmap deliverable"),
                     "1",
-                    "$1,800.00",
-                    "$1,800.00",
+                    s.t("$1,800.00"),
+                    s.t("$1,800.00"),
                 ),
                 (
                     s.t("Desktop UI Redesign & Component Kit"),
                     s.t("Responsive dark/light layouts and icons"),
                     "1",
-                    "$1,250.00",
-                    "$1,250.00",
+                    s.t("$1,250.00"),
+                    s.t("$1,250.00"),
                 ),
                 (
                     s.t("Performance Tuning & QA Sprint"),
                     s.t("Automated test coverage and release checks"),
                     s.t("8 hrs"),
-                    "$120.00",
-                    "$960.00",
+                    s.t("$120.00"),
+                    s.t("$960.00"),
                 ),
                 (
                     s.t("Documentation & Team Handoff"),
                     s.t("Runbooks, build guide, and Q&A session"),
                     "1",
-                    "$400.00",
-                    "$400.00",
+                    s.t("$400.00"),
+                    s.t("$400.00"),
                 ),
             ];
             let mut ry = ty - 22.0;
@@ -2174,13 +2174,13 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             let sum_x = page_w - mx - 210.0;
             let mut sy = ry - 26.0;
             cv.text_left(FONT_HEL, 9.2, sum_x, sy, muted, s.t("Subtotal"));
-            cv.text_right(FONT_HEL, 9.4, col_amt, sy, ink, "$4,410.00");
+            cv.text_right(FONT_HEL, 9.4, col_amt, sy, ink, s.t("$4,410.00"));
             sy -= 18.0;
             cv.text_left(FONT_HEL, 9.2, sum_x, sy, muted, s.t("Tax (10%)"));
-            cv.text_right(FONT_HEL, 9.4, col_amt, sy, ink, "$441.00");
+            cv.text_right(FONT_HEL, 9.4, col_amt, sy, ink, s.t("$441.00"));
             sy -= 18.0;
             cv.text_left(FONT_HEL, 9.2, sum_x, sy, muted, s.t("Credits / Discount"));
-            cv.text_right(FONT_HEL, 9.4, col_amt, sy, (0.05, 0.58, 0.42), "-$151.00");
+            cv.text_right(FONT_HEL, 9.4, col_amt, sy, (0.05, 0.58, 0.42), s.t("-$151.00"));
             sy -= 34.0;
             cv.rounded_rect(
                 sum_x - 10.0,
@@ -2198,7 +2198,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 col_amt,
                 sy + 9.0,
                 (0.06, 0.09, 0.16),
-                "$4,700.00",
+                s.t("$4,700.00"),
             );
 
             // Notes & footer
@@ -2224,7 +2224,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 mx,
                 ry - 52.0,
                 slate,
-                "ACCT 0042-8819-3320  |  SWIFT MNBAUS33",
+                s.t("ACCT 0042-8819-3320  |  SWIFT MNBAUS33"),
             );
             cv.text_left(
                 FONT_HEL,
@@ -2263,8 +2263,8 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
 
             // Sidebar header monogram
             cv.circle(46.0, 774.0, 22.0, Some(navy), None);
-            cv.text_center(FONT_HEL_B, 14.0, 46.0, 769.0, (1.0, 1.0, 1.0), "AR");
-            cv.text_left(FONT_HEL_B, 11.5, 76.0, 778.0, ink, "Alex Rivera");
+            cv.text_center(FONT_HEL_B, 14.0, 46.0, 769.0, (1.0, 1.0, 1.0), s.t("AR"));
+            cv.text_left(FONT_HEL_B, 11.5, 76.0, 778.0, ink, s.t("Alex Rivera"));
             cv.text_left(FONT_HEL, 8.2, 76.0, 764.0, navy, s.t("Staff Engineer"));
 
             // Sidebar sections
@@ -2274,9 +2274,9 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             cv.eyebrow(FONT_HEL_B, 7.3, sx, sy, navy, s.t("CONTACT"));
             cv.hline(sx, sx + sw, sy - 6.0, 0.9, navy);
             for line in [
-                "alex.rivera@example.com",
-                "+1 (415) 555-0194",
-                "github.com/alexrivera",
+                s.t("alex.rivera@example.com"),
+                s.t("+1 (415) 555-0194"),
+                s.t("github.com/alexrivera"),
                 s.t("San Francisco, CA"),
             ] {
                 sy -= 16.0;
@@ -2363,7 +2363,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             );
 
             // Main right column
-            cv.text_left(FONT_HEL_B, 24.0, main_x, 774.0, ink, "ALEX RIVERA");
+            cv.text_left(FONT_HEL_B, 24.0, main_x, 774.0, ink, s.t("ALEX RIVERA"));
             cv.text_left(
                 FONT_HEL,
                 11.2,
@@ -2445,7 +2445,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 main_r,
                 my,
                 muted,
-                "github.com/alexrivera/openmetrics",
+                s.t("github.com/alexrivera/openmetrics"),
             );
             my -= 13.0;
             cv.text_left(FONT_HEL, 8.8, main_x, my, slate, s.t("Single-binary telemetry inspector in Rust with zero external runtime dependencies."));
@@ -2489,7 +2489,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             // 4-cell metadata strip
             let cell_w = (cw - 18.0) / 4.0;
             let meta = [
-                (s.t("FACILITATOR"), "Maya Chen"),
+                (s.t("FACILITATOR"), s.t("Maya Chen")),
                 (s.t("ATTENDEES"), s.t("Product, Eng, Design")),
                 (s.t("LOCATION"), s.t("Room 4B / Remote")),
                 (s.t("PROJECT"), "Paperbat v1.2"),
@@ -2699,7 +2699,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             let cw3 = (cw - 24.0) / 3.0;
             let info = [
                 (s.t("DATE"), s.t("Saturday, Dec 26"), s.t("Doors open 9:30 AM")),
-                (s.t("TIME"), "10:00 AM - 5:00 PM", s.t("Includes lunch break")),
+                (s.t("TIME"), s.t("10:00 AM - 5:00 PM"), s.t("Includes lunch break")),
                 (s.t("VENUE"), s.t("Main Auditorium"), s.t("In-person & Livestream")),
             ];
             for (i, (lbl, big, sub)) in info.iter().enumerate() {
@@ -2832,7 +2832,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             let mx = 66.0_f32;
             let cw = page_w - mx * 2.0;
 
-            cv.text_left(FONT_HEL_B, 22.0, mx, 768.0, ink, "ALEX RIVERA");
+            cv.text_left(FONT_HEL_B, 22.0, mx, 768.0, ink, s.t("ALEX RIVERA"));
             cv.text_left(
                 FONT_HEL,
                 10.0,
@@ -2847,7 +2847,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 page_w - mx,
                 768.0,
                 slate,
-                "alex.rivera@example.com",
+                s.t("alex.rivera@example.com"),
             );
             cv.text_right(
                 FONT_HEL,
@@ -2878,14 +2878,14 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 slate,
                 s.t("Core Platform Engineering"),
             );
-            cv.text_left(FONT_TIM, 10.2, mx, 639.0, slate, "Meridian Software Inc.");
+            cv.text_left(FONT_TIM, 10.2, mx, 639.0, slate, s.t("Meridian Software Inc."));
             cv.text_left(
                 FONT_TIM,
                 10.2,
                 mx,
                 625.0,
                 slate,
-                "100 Harbor Way, Suite 900, San Francisco, CA",
+                s.t("100 Harbor Way, Suite 900, San Francisco, CA"),
             );
 
             cv.rounded_rect(mx, 584.0, cw, 24.0, 4.0, Some(surface), None);
@@ -2970,14 +2970,14 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             cv.text_left(FONT_TIM, 10.5, mx, cy, ink, s.t("Sincerely,"));
             cy -= 46.0;
             cv.hline(mx, mx + 180.0, cy + 6.0, 0.6, muted);
-            cv.text_left(FONT_HEL_B, 11.0, mx, cy - 10.0, ink, "Alex Rivera");
+            cv.text_left(FONT_HEL_B, 11.0, mx, cy - 10.0, ink, s.t("Alex Rivera"));
             cv.text_left(
                 FONT_HEL,
                 8.8,
                 mx,
                 cy - 24.0,
                 muted,
-                "alex.rivera@example.com  •  github.com/alexrivera",
+                s.t("alex.rivera@example.com  •  github.com/alexrivera"),
             );
         }
 
@@ -3156,9 +3156,9 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 s.t("ESTIMATE"),
             );
             for (phase, price) in [
-                (s.t("01  Discovery & Process Mapping"), "$1,200.00"),
-                (s.t("02  Brand Templates & Desktop Setup"), "$2,800.00"),
-                (s.t("03  Training, QA & Handover Pack"), "$950.00"),
+                (s.t("01  Discovery & Process Mapping"), s.t("$1,200.00")),
+                (s.t("02  Brand Templates & Desktop Setup"), s.t("$2,800.00")),
+                (s.t("03  Training, QA & Handover Pack"), s.t("$950.00")),
             ] {
                 iy -= 26.0;
                 cv.text_left(FONT_HEL, 9.0, mx + 12.0, iy + 8.0, ink, phase);
@@ -3189,7 +3189,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
                 page_w - mx - 12.0,
                 iy + 8.5,
                 indigo,
-                "$4,950.00",
+                s.t("$4,950.00"),
             );
 
             // Dual sign-off
@@ -3432,7 +3432,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
             );
 
             cv.text_center_tracked(FONT_HEL, 9.5, cx, 384.0, slate, s.t("PROUDLY PRESENTED TO"), 1.8);
-            cv.text_center(FONT_TIM_I, 36.0, cx, 330.0, ink, "Alex Rivera");
+            cv.text_center(FONT_TIM_I, 36.0, cx, 330.0, ink, s.t("Alex Rivera"));
             cv.hline(cx - 210.0, cx + 210.0, 316.0, 0.9, gold);
 
             let citation = s.t("In recognition of outstanding dedication, technical craftsmanship, and meaningful contribution to the Open Systems Engineering Program completed with distinction in December 2026.");
@@ -3444,7 +3444,7 @@ fn create_template_pdf_inner(kind: TemplateKind, output: &Path, locale: &str) ->
 
             // Bottom 3-column footer: left sig, center medallion, right date/id
             cv.hline(104.0, 294.0, 118.0, 0.8, navy);
-            cv.text_center(FONT_TIM_B, 10.5, 199.0, 100.0, ink, "Jordan Ellis");
+            cv.text_center(FONT_TIM_B, 10.5, 199.0, 100.0, ink, s.t("Jordan Ellis"));
             cv.text_center(FONT_HEL, 8.0, 199.0, 86.0, muted, s.t("PROGRAM DIRECTOR"));
 
             cv.seal_rosette(cx, 126.0, 42.0, 35.0, 18, gold);

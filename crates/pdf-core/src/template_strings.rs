@@ -3,15 +3,20 @@
 //! Each row is `(english, arabic, persian, sorani, kurmanji)` and the
 //! English source string itself is the lookup key, so a template call site
 //! reads `s.t("INVOICE")` and an untranslated locale falls back to that
-//! exact English text. Only ar/fa/ckb/kmr are translated so far; every
+//! exact English text. Only ar/fa/ckb/kmr/ru are translated so far; every
 //! other locale (including English) renders the original template
 //! unchanged. Proper nouns, e-mail addresses, identifiers, amounts and
 //! technology names are intentionally not in the table and stay as-is in
 //! every language.
 
+use crate::template_strings_ru::TEMPLATE_STRINGS_RU;
+
+/// Index of the Russian table, kept separately from the five-column one.
+const RU: usize = 5;
+
 /// String table for one template generation, chosen by UI locale.
 pub(crate) struct TemplateStrings {
-    /// Column index into [`TEMPLATE_STRINGS`]: 0 en, 1 ar, 2 fa, 3 ckb, 4 kmr.
+    /// Column index into [`TEMPLATE_STRINGS`]: 0 en, 1 ar, 2 fa, 3 ckb, 4 kmr, 5 ru.
     column: usize,
 }
 
@@ -30,6 +35,7 @@ impl TemplateStrings {
             "fa" => 2,
             "ckb" => 3,
             "kmr" => 4,
+            "ru" => RU,
             _ => 0,
         };
         Self { column }
@@ -51,6 +57,11 @@ impl TemplateStrings {
     pub(crate) fn t(&self, english: &'static str) -> &'static str {
         if self.column == 0 {
             return english;
+        }
+        if self.column == RU {
+            return TEMPLATE_STRINGS_RU
+                .binary_search_by(|row| row.0.cmp(english))
+                .map_or(english, |i| TEMPLATE_STRINGS_RU[i].1);
         }
         match TEMPLATE_STRINGS.binary_search_by(|row| row.0.cmp(english)) {
             Ok(i) => {
@@ -331,6 +342,19 @@ mod tests {
             }
         }
         assert!(TEMPLATE_STRINGS.len() >= 200, "table shrank unexpectedly");
+    }
+
+    #[test]
+    fn russian_covers_every_key() {
+        for pair in TEMPLATE_STRINGS_RU.windows(2) {
+            assert!(pair[0].0 < pair[1].0, "unsorted: {:?}", pair[0].0);
+        }
+        let s = TemplateStrings::for_locale("ru-RU");
+        for row in TEMPLATE_STRINGS {
+            if row.0 != "TypeScript / Web" {
+                assert_ne!(s.t(row.0), row.0, "untranslated: {:?}", row.0);
+            }
+        }
     }
 
     #[test]

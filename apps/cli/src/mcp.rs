@@ -687,7 +687,7 @@ fn tool_definitions_part2() -> Value {
     },
     {
             "name": "pdf_template",
-            "description": "Create a PDF from a built-in template; ar/fa/ckb/kmr are fully localized, other languages fall back to English.",
+            "description": "Create a PDF from a built-in template; ar/fa/ckb/kmr/ru are fully localized, other languages fall back to English.",
             "inputSchema": {
                     "type": "object",
                     "properties": {

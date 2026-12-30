@@ -477,7 +477,7 @@ enum Commands {
     Template {
         #[arg(long)]
         kind: String,
-        /// Template language: en, ar, fa, ckb, or kmr (others fall back to English)
+        /// Template language: en, ar, fa, ckb, kmr, or ru (others fall back to English)
         #[arg(long, default_value = "en")]
         lang: String,
         #[arg(short, long)]

@@ -17,6 +17,7 @@ pub mod organize;
 mod page;
 pub mod pro_tools;
 mod template_strings;
+mod template_strings_ru;
 pub mod protect;
 pub mod redact;
 pub mod render;
